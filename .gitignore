@@ -1,0 +1,29 @@
+# SQLite 資料庫與暫存檔（請勿納入版控）
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# 匯出資料與日誌
+*.csv
+*.log
+
+# Python 虛擬環境與快取
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# 環境變數與機密設定
+.env
+.env.*
+
+# 編輯器與作業系統暫存檔
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
