@@ -12,6 +12,7 @@
 - `run_ubike.bat` — 排程抓取啟動批次檔（呼叫 `get_ubike.py`）
 - `run_viewer.bat` — 啟動 Tkinter 桌面查詢／視覺化工具
 - `ubike_viewer.py` — Tkinter 桌面查詢與視覺化主程式
+- `docs/images/` — README 畫面截圖（`tab-query.png`、`tab-trend.png`、`tab-area.png`）
 
 > **待補齊**：`run_ubike.bat` 會呼叫 `get_ubike.py`，目前目錄中尚未包含該程式，補回後一併納入版控即可。
 
@@ -32,6 +33,23 @@
      ```powershell
      python ubike_viewer.py
      ```
+
+## 畫面預覽
+
+### 1. 站點查詢
+依快照時間、行政區、狀態與關鍵字即時篩選，顯示 KPI 摘要、欄位排序與無車／滿位自動標色，並支援匯出 CSV 與雙擊跳轉趨勢圖。
+
+![站點查詢畫面](docs/images/tab-query.png)
+
+### 2. 站點時間趨勢
+顯示單一站點的可借車輛、可還空位、總車柱數與可借率 (%) 隨時間變化，並支援時間範圍篩選與圖表縮放／儲存 PNG。
+
+![站點時間趨勢畫面](docs/images/tab-trend.png)
+
+### 3. 區域統計圖表
+總覽各行政區可借 vs 可還總量、整體可借率 (%) 與全市／指定區域的總量時間趨勢。
+
+![區域統計圖表畫面](docs/images/tab-area.png)
 
 ## 桌面系統功能
 

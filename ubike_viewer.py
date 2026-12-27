@@ -974,10 +974,10 @@ class UbikeViewerApp:
         ax1.plot(times, rent, color=COLOR_PRIMARY, linewidth=2.2, marker="o", markersize=3, label="可借車輛")
         ax1.plot(times, ret, color=COLOR_RETURN, linewidth=2.0, marker="s", markersize=2.5, label="可還空位")
         ax1.plot(times, qty, color=COLOR_CAPACITY, linewidth=1.3, linestyle="--", label="總車柱數")
-        ax1.set_title(f"{station_title}（{last['sno']}）車輛數變化", fontsize=12, fontweight="bold", pad=10)
+        ax1.set_title(f"{station_title}（{last['sno']}）車輛數變化", fontsize=12, fontweight="bold", pad=22)
         ax1.set_ylabel("數量（輛 / 位）")
         ax1.grid(True, linestyle=":", alpha=0.6)
-        ax1.legend(loc="upper right", frameon=True)
+        ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=False, fontsize=9)
         ax1.set_ylim(bottom=-0.5)
 
         ax2.fill_between(times, ratios, color=COLOR_PRIMARY, alpha=0.2)
@@ -985,11 +985,11 @@ class UbikeViewerApp:
         ax2.set_ylabel("可借率 (%)")
         ax2.set_ylim(-2, 105)
         ax2.grid(True, linestyle=":", alpha=0.6)
-        ax2.set_xlabel("快照時間")
+        ax2.set_xlabel("快照時間", labelpad=6)
 
         ax2.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d %H:%M"))
-        self.trend_fig.autofmt_xdate(rotation=20)
-        self.trend_fig.subplots_adjust(left=0.07, right=0.97, top=0.91, bottom=0.14)
+        self.trend_fig.autofmt_xdate(rotation=15)
+        self.trend_fig.subplots_adjust(left=0.07, right=0.97, top=0.87, bottom=0.20)
         self.trend_canvas.draw_idle()
 
     # ------------------------------------------------------------------
@@ -1066,13 +1066,13 @@ class UbikeViewerApp:
             ax_line.set_title(f"{trend_area} 總可借／可還時間趨勢", fontsize=11, fontweight="bold")
             ax_line.set_ylabel("總數量")
             ax_line.grid(True, linestyle=":", alpha=0.6)
-            ax_line.legend(loc="upper right", frameon=True, fontsize=8.5)
+            ax_line.legend(loc="center right", frameon=True, fontsize=8.5)
             ax_line.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d %H:%M"))
             for tick in ax_line.get_xticklabels():
                 tick.set_rotation(15)
                 tick.set_ha("right")
 
-        self.area_fig.subplots_adjust(left=0.09, right=0.97, top=0.92, bottom=0.11)
+        self.area_fig.subplots_adjust(left=0.105, right=0.97, top=0.92, bottom=0.11)
         self.area_canvas.draw_idle()
 
     def _on_close(self) -> None:
